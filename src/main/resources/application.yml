@@ -1,0 +1,51 @@
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# 大模型核心配置（切换开关：aliyun/ollama）
+llm:
+  type: aliyun
+  # 阿里云千问配置（切换为aliyun时必填）
+  aliyun:
+    api-key: sk-4ac65e044dc246b9b51510bb1989ce99
+    model-name: qwen-plus
+    timeout: 30000
+  # Ollama本地模型配置（切换为ollama时必填）
+  ollama:
+    base-url: http://localhost:11434
+    model-name: qwen3:8b
+    timeout: 60000
+
+# Milvus向量库配置
+milvus:
+  uri: http://localhost:19530
+  collection-name: rag_doc_chunks
+  vector-dimension: 768
+
+# H2嵌入式数据库配置
+spring:
+  datasource:
+    url: jdbc:h2:mem:ragdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 123456
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# 日志配置
+logging:
+  level:
+    com.example.ragagent: INFO
+    io.milvus: WARN
+    org.springframework.web: WARN
